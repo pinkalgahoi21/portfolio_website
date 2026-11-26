@@ -4,6 +4,7 @@ import {
   Linkedin,
   CodeXml,
   Mail,
+  Phone,
   Download,
   MapPin,
   Layers,
@@ -222,6 +223,9 @@ export default function Page() {
               {p.email}
             </a>
             <CopyEmail />
+            <a className="btn" href={"tel:" + p.phone.replace(/\s/g, "")}>
+              <Phone aria-hidden="true" /> {p.phone}
+            </a>
           </div>
           <Social />
         </Section>

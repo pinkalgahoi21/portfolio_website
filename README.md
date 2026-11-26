@@ -78,5 +78,5 @@ jobs:
 - The resume PDF and three personal profile destinations come from the supplied final resume. Set the origin again if you move hosts. Project repository and demo links are optional.
 - Visitors see their saved theme, then their system color preference. Dark is the stylesheet default. Geist is self-hosted with next/font.
 - Email opens the visitor’s mail application. Clipboard copying requires HTTPS or localhost. The address remains visible for manual copying.
-- The supplied project results are reproduced as provided. A phone number is private by default and can be added manually to the contact section.
+- The supplied project results are reproduced as provided. The Contact section includes a tap-to-call link using the phone number in the portfolio data.
 

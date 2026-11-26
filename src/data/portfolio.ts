@@ -13,6 +13,7 @@ export const portfolio = {
   tagline: "Aspiring SDE-1 | Backend & Generative AI Developer",
   location: "India",
   email: "pinkalgahoi786@gmail.com",
+  phone: "+91 83170 26272",
   status: "Open to SDE-1 roles",
   value:
     "I build backend systems and AI applications that turn real-world inputs into useful answers.",
