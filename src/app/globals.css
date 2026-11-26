@@ -260,7 +260,19 @@ h3 {
   grid-template-columns: 1.2fr 1fr;
   gap: 9%;
 }
-.about > p {
+.about-profile {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(12px, 2vw, 22px);
+}
+.about-profile img {
+  width: clamp(64px, 9vw, 96px);
+  height: auto;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+}
+.about-profile p {
   font-size: 1.15rem;
   line-height: 1.75;
 }

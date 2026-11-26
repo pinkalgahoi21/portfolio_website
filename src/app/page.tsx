@@ -1,3 +1,4 @@
+import Image from "next/image";
 import {
   Github,
   Linkedin,
@@ -145,7 +146,16 @@ export default function Page() {
         </section>
         <Section name="About">
           <div className="about">
-            <p>{p.summary}</p>
+            <div className="about-profile">
+              <Image
+                src={basePath + "/pinkal-gahoi.webp"}
+                alt={p.name}
+                width={96}
+                height={96}
+                unoptimized
+              />
+              <p>{p.summary}</p>
+            </div>
             <aside>
               <h3>At a glance</h3>
               <dl>
