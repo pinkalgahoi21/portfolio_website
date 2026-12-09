@@ -314,10 +314,26 @@ dd {
 }
 .project h3 {
   font-size: 1.4rem;
-  margin: 18px 0 6px;
+  margin: 18px 0 4px;
+}
+.project .subtitle {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 0.85rem;
+  color: var(--accent);
 }
 .project p {
   min-height: 5em;
+}
+.projectLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.projectLinks .btn {
+  padding: 7px 12px;
+  font-size: 0.84rem;
 }
 .chips {
   display: flex;
@@ -374,6 +390,9 @@ details[open] summary svg {
 .skills {
   align-items: stretch;
 }
+.skills .skills-wide {
+  grid-column: 1 / -1;
+}
 .skills .chips {
   margin-bottom: 0;
 }
@@ -402,6 +421,11 @@ details[open] summary svg {
 .timeline strong {
   font-size: 0.9rem;
   color: var(--accent);
+}
+.certs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
 }
 .cert {
   gap: 18px;
@@ -502,7 +526,8 @@ footer div {
     margin-top: 14px;
   }
   .about,
-  .skills {
+  .skills,
+  .certs {
     grid-template-columns: 1fr;
     gap: 16px;
   }

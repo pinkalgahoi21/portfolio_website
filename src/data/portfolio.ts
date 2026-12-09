@@ -1,5 +1,6 @@
 export interface Project {
   title: string;
+  subtitle?: string;
   date: string;
   stack: string[];
   bullets: string[];
@@ -8,17 +9,25 @@ export interface Project {
   github: string;
   demo: string;
 }
+
+export interface AchievementItem {
+  title: string;
+  meta: string;
+  detail?: string;
+  kind: "cert" | "achievement";
+}
+
 export const portfolio = {
   name: "Pinkal Gahoi",
-  tagline: "Aspiring SDE-1 | Backend & Generative AI Developer",
+  tagline: "Aspiring SDE-1 | Backend, Distributed Systems & AI Developer",
   location: "India",
   email: "pinkalgahoi786@gmail.com",
   phone: "+91 83170 26272",
   status: "Open to SDE-1 roles",
   value:
-    "I build backend systems and AI applications that turn real-world inputs into useful answers.",
+    "I build reliable backend systems, distributed infrastructure, and production-style LLM applications.",
   summary:
-    "Information Technology undergraduate with strong foundations in software engineering, data structures and algorithms, backend development, machine learning, and generative AI. Experienced in building scalable applications and solving real-world problems through software development.",
+    "Final-year B.Tech IT student targeting SDE-1 roles, with a backend and distributed-systems focus. Built a multi-tenant webhook delivery platform (leases, fencing tokens, retries, circuit breakers) benchmarked at 108+ deliveries/sec, plus two LLM-powered applications in production-style setups. Strong in Python, FastAPI, PostgreSQL, Redis and Docker.",
   links: {
     GitHub: "https://github.com/pinkalgahoi21",
     LinkedIn: "https://www.linkedin.com/in/pinkal-gahoi-53137b321/",
@@ -26,25 +35,55 @@ export const portfolio = {
     resume: "/Pinkal_Gahoi_Resume.pdf",
   },
   skills: {
-    Languages: ["Python", "C++", "Java"],
-    "Core CS": ["Data Structures and Algorithms", "OOPs", "DBMS", "OS", "CN"],
-    "Generative AI": [
+    Languages: ["Python", "C++", "Java", "SQL"],
+    Backend: [
+      "FastAPI",
+      "REST APIs",
+      "SQLAlchemy",
+      "AsyncIO",
+      "JWT",
+      "OAuth 2.0",
+      "Webhooks",
+    ],
+    "Databases & Caching": [
+      "PostgreSQL",
+      "MySQL",
+      "SQLite",
+      "Redis",
+      "ChromaDB",
+    ],
+    "AI / LLM Applications": [
       "LangChain",
       "LangGraph",
       "RAG",
-      "Prompt Engineering",
-      "LangSmith",
+      "Gemini API",
+      "Groq API",
     ],
-    Backend: ["FastAPI", "REST APIs"],
-    Databases: ["MySQL/PostgreSQL", "SQLite", "ChromaDB", "FAISS"],
-    Tools: ["Git/GitHub", "Docker"],
+    "Tools & DevOps": ["Git", "GitHub", "Docker", "Docker Compose"],
+    "Core CS": [
+      "Data Structures & Algorithms",
+      "OOP",
+      "DBMS",
+      "Operating Systems",
+      "Computer Networks",
+    ],
+    "System Design Fundamentals": [
+      "Load Balancing",
+      "Caching",
+      "Rate Limiting",
+      "Consistent Hashing",
+      "Sharding & Replication",
+      "CAP Theorem",
+      "Message Queues",
+      "Event Streaming",
+    ],
   },
   education: [
     [
       "Vellore Institute of Technology, Vellore",
       "B.Tech in Information Technology",
       "July 2023 – July 2027",
-      "CGPA 8.14",
+      "CGPA: 8.14",
     ],
     [
       "B.K.D. Aldrich Public School, Orai",
@@ -59,96 +98,106 @@ export const portfolio = {
       "92.8%",
     ],
   ],
-  cert: [
-    "Oracle Certified Professional: Java SE 11 Developer",
-    "Jul 2026 – Aug 2026",
-    "Covered Java fundamentals, OOP, exception handling.",
-  ],
+  achievements: [
+    {
+      title: "Oracle Certified Professional: Java SE 11 Developer",
+      meta: "Jul 2026 – Aug 2026",
+      kind: "cert",
+    },
+    {
+      title: "Solved 250 problems on LeetCode",
+      meta: "Data Structures & Algorithms",
+      detail: "Across data structures and algorithms.",
+      kind: "achievement",
+    },
+  ] as AchievementItem[],
   contact: "Have an SDE-1 opportunity? I’d love to hear about it.",
-  nav: ["About", "Projects", "Skills", "Education", "Certification", "Contact"],
+  nav: ["About", "Projects", "Skills", "Education", "Achievements", "Contact"],
   projects: [
     {
+      title: "HookRelay",
+      subtitle: "Multi-Tenant Webhook Delivery Platform",
+      date: "2026",
+      stack: ["Python", "FastAPI", "PostgreSQL", "Redis", "Docker"],
+      bullets: [
+        "Designed a reliable webhook delivery system with atomic event fan-out, durable PostgreSQL delivery records and producer-side idempotency.",
+        "Built concurrent workers using expiring leases and claim-token fencing to prevent stale worker state updates; added exponential-backoff retries, per-destination circuit breakers and manual replay.",
+        "Hardened the platform with HMAC-SHA256 payload signing, SSRF protection on destinations and admission limits; added a dashboard for monitoring deliveries.",
+        "Achieved 108.47 deliveries/sec with 8 workers and reconciled 4,380 deliveries during continuous-load testing.",
+      ],
+      pitch:
+        "A reliable multi-tenant webhook delivery platform with lease-based workers, fencing tokens, circuit breakers, and 108+ deliveries/sec throughput.",
+      architecture: [
+        "Producer + idempotency key",
+        "Atomic PostgreSQL fan-out",
+        "Leased workers + fencing tokens",
+        "HMAC-SHA256 + SSRF guard",
+        "Retries, circuit breakers & replay",
+      ],
+      github: "https://github.com/pinkalgahoi21/webhook-relay",
+      demo: "https://hookrelay.pinkalgahoi.me/login",
+    },
+    {
+      title: "FarmerBot (Agri-Bot)",
+      subtitle: "Multilingual Agricultural Advisor",
+      date: "Feb 2026 – Apr 2026",
+      stack: [
+        "Python",
+        "LangGraph",
+        "FastAPI",
+        "ChromaDB",
+        "Groq",
+        "Whisper",
+      ],
+      bullets: [
+        "Built a multilingual AI advisory platform for Indian farmers, delivered through a web interface and a Telegram bot with text, voice and image inputs.",
+        "Implemented LangGraph agent routing across tools (weather API, government-scheme search, ChromaDB RAG) so recommendations are grounded in curated agricultural references.",
+        "Added crop-disease diagnosis from uploaded photos with Groq Vision, plus voice interaction via Whisper transcription and gTTS responses; stored farmer profiles in SQLite.",
+      ],
+      pitch:
+        "A multilingual AI advisory platform via web and Telegram supporting text, voice, and crop-disease image inputs.",
+      architecture: [
+        "Web / Telegram (text, voice, photo)",
+        "Whisper STT + Groq Vision",
+        "LangGraph agent routing",
+        "Weather, Schemes & ChromaDB RAG",
+        "SQLite profiles + gTTS reply",
+      ],
+      github: "https://github.com/pinkalgahoi21/agri-bot-system",
+      demo: "",
+    },
+    {
       title: "PlacementPilot",
-      date: "June 2026 – July 2026",
+      subtitle: "Placement Email Automation",
+      date: "Jun 2026 – Jul 2026",
       stack: [
         "Python",
         "LangChain",
-        "Google Gemini API",
+        "Gemini API",
+        "Gmail API",
         "OAuth 2.0",
-        "REST APIs",
       ],
       bullets: [
-        "Built an AI placement assistant using the Gmail API (OAuth 2.0) to securely auto-fetch placement emails, eliminating manual inbox tracking.",
-        "Engineered an LLM-driven (Gemini, LangChain) eligibility evaluation pipeline matching job requirements to student profiles with 90% classification accuracy.",
-        "Integrated the Telegram Bot API for real-time alerts, cutting notification time from hours to under 60 seconds.",
-        "Processed 50+ placement emails/day end-to-end with zero manual intervention.",
+        "Automated ingestion of Gmail placement emails via OAuth 2.0 and extracted structured job criteria using LLM-based parsing.",
+        "Built a Gemini + LangChain pipeline matching job requirements to student profiles, reaching 90% eligibility classification accuracy.",
+        "Sends targeted Telegram alerts and processes 50+ placement emails/day with no manual effort.",
       ],
       pitch:
-        "An AI assistant that screens placement emails for eligibility and sends matching opportunities to Telegram.",
+        "An automated Gmail-to-Telegram pipeline that parses placement emails and matches eligibility at 90% accuracy.",
       architecture: [
-        "Gmail",
-        "OAuth 2.0 fetch",
-        "Gemini + LangChain",
-        "Telegram alert",
+        "Gmail API (OAuth 2.0)",
+        "LLM job criteria parsing",
+        "Gemini + LangChain matching",
+        "Targeted Telegram alerts",
       ],
-      github: "",
+      github: "https://github.com/pinkalgahoi21/placement-pilot",
       demo: "",
     },
-    {
-      title: "FarmerBot",
-      date: "Feb 2026 – April 2026",
-      stack: [
-        "Python",
-        "LLaMA 4 Scout",
-        "OpenAI Whisper",
-        "gTTS",
-        "ChromaDB",
-        "SQLite",
-      ],
-      bullets: [
-        "Built a multilingual Telegram bot supporting text, voice and image inputs across 38 Indian languages for AI-driven agricultural advisory.",
-        "Designed a multimodal pipeline using Groq-hosted LLaMA 4 Scout, Whisper (speech-to-text) and gTTS (multilingual voice output) for end-to-end conversational reasoning.",
-        "Built a 3-tier medicine retrieval system (curated datasets, ChromaDB semantic search, LLM fallback), improving recommendation coverage by 40%.",
-        "Integrated the OpenWeatherMap API for weather-aware crop advisory and SQLite-based farmer profile management for personalised, context-aware responses.",
-      ],
-      pitch:
-        "A multilingual Telegram assistant for personalised, weather-aware agricultural advice.",
-      architecture: [
-        "Text / voice / image",
-        "Whisper for speech",
-        "LLaMA 4 Scout",
-        "Curated data → ChromaDB → LLM fallback",
-        "Text or gTTS reply",
-      ],
-      github: "",
-      demo: "",
-    },
-    {
-      title: "Pedestrian Detection",
-      date: "Nov 2025 – Dec 2025",
-      stack: ["Python", "TensorFlow", "OpenCV", "NumPy", "Matplotlib"],
-      bullets: [
-        "Built a binary image classification system to detect pedestrians using the WiderPerson dataset (15K+ images).",
-        "Trained and benchmarked 5 architectures (VGG19, ResNet50, Xception, InceptionV3, ViT), achieving up to 94% test accuracy with the best-performing model.",
-        "Improved model robustness via preprocessing, class balancing and data augmentation (rotation, flip, zoom) using TensorFlow and OpenCV.",
-        "Visualised training/validation metrics using Matplotlib to benchmark architectures and select the optimal model.",
-      ],
-      pitch:
-        "An image classifier that compares five architectures for pedestrian detection.",
-      architecture: [
-        "WiderPerson images",
-        "Preprocessing & augmentation",
-        "Train five architectures",
-        "Compare test accuracy",
-      ],
-      github: "",
-      demo: "",
-    },
-  ],
+  ] satisfies Project[],
 };
 export const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 export const siteUrl =
-  (process.env.NEXT_PUBLIC_SITE_URL || "https://pinkal-gahoi-portfolio.neoninlet2.chatgpt.site").replace(
+  (process.env.NEXT_PUBLIC_SITE_URL || "https://pinkalgahoi21.github.io").replace(
     /\/$/,
     "",
   ) + basePath;

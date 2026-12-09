@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
 import { portfolio as p, siteUrl, basePath } from "../data/portfolio";
 import "./globals.css";
-const title = p.name + " | Backend & Generative AI Developer";
+const title = p.name + " | Backend, Distributed Systems & AI Developer";
 const image = siteUrl + "/social.png";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

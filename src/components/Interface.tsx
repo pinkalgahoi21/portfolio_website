@@ -107,15 +107,17 @@ export function CopyEmail() {
 }
 export function Section({
   name,
+  id,
   children,
 }: {
   name: string;
+  id?: string;
   children: React.ReactNode;
 }) {
   const reduce = useReducedMotion();
   return (
     <motion.section
-      id={name.toLowerCase()}
+      id={id ?? name.toLowerCase()}
       initial={false}
       whileInView={reduce ? undefined : { y: [5, 0], opacity: [0.93, 1] }}
       viewport={{ once: true }}

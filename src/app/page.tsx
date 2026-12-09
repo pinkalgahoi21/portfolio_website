@@ -8,11 +8,12 @@ import {
   Download,
   MapPin,
   Layers,
-  Workflow,
+  Webhook,
   Sprout,
-  ScanEye,
+  MailCheck,
   ChevronDown,
   Award,
+  ExternalLink,
 } from "lucide-react";
 import {
   portfolio as p,
@@ -50,7 +51,7 @@ function Chips({ items }: { items: string[] }) {
   );
 }
 function ProjectCard({ item: q, index }: { item: Project; index: number }) {
-  const Icon = [Workflow, Sprout, ScanEye][index];
+  const Icon = [Webhook, Sprout, MailCheck][index] ?? Webhook;
   return (
     <article className="project">
       <div className="projectTop">
@@ -60,8 +61,33 @@ function ProjectCard({ item: q, index }: { item: Project; index: number }) {
         <small>{q.date}</small>
       </div>
       <h3>{q.title}</h3>
+      {q.subtitle && <small className="subtitle">{q.subtitle}</small>}
       <p>{q.pitch}</p>
       <Chips items={q.stack} />
+      {(q.github || q.demo) && (
+        <div className="projectLinks">
+          {q.github && (
+            <a
+              className="btn"
+              href={q.github}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Github /> GitHub
+            </a>
+          )}
+          {q.demo && (
+            <a
+              className="btn primary"
+              href={q.demo}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <ExternalLink /> Live Demo
+            </a>
+          )}
+        </div>
+      )}
       <details>
         <summary>
           Project details <ChevronDown />
@@ -80,16 +106,6 @@ function ProjectCard({ item: q, index }: { item: Project; index: number }) {
               ))}
             </ol>
           </>
-        )}
-        {q.github && (
-          <a className="btn" href={q.github}>
-            GitHub
-          </a>
-        )}
-        {q.demo && (
-          <a className="btn" href={q.demo}>
-            Live demo
-          </a>
         )}
       </details>
     </article>
@@ -163,9 +179,10 @@ export default function Page() {
                 {[
                   ["Degree", p.education[0][1]],
                   ["University", p.education[0][0]],
-                  ["CGPA", p.education[0][3].split(" ")[1]],
+                  ["CGPA", p.education[0][3].replace(/^CGPA:\s*/i, "")],
                   ["Graduation", p.education[0][2].slice(-4)],
-                  ["Focus", "Backend & Generative AI"],
+                  ["Focus", "Backend, Distributed Systems & AI"],
+                  ["LeetCode", "250 problems solved"],
                 ].map(([k, v]) => (
                   <div key={k}>
                     <dt>{k}</dt>
@@ -186,7 +203,7 @@ export default function Page() {
         <Section name="Skills">
           <div className="skills">
             {Object.entries(p.skills).map(([k, v]) => (
-              <article key={k}>
+              <article key={k} className={v.length > 6 ? "skills-wide" : undefined}>
                 <h3>{k}</h3>
                 <Chips items={v} />
               </article>
@@ -205,15 +222,19 @@ export default function Page() {
             ))}
           </div>
         </Section>
-        <Section name="Certification">
-          <article className="cert">
-            <Award />
-            <div>
-              <small>{p.cert[1]}</small>
-              <h3>{p.cert[0]}</h3>
-              <p>{p.cert[2]}</p>
-            </div>
-          </article>
+        <Section name="Certifications & Achievements" id="achievements">
+          <div className="certs">
+            {p.achievements.map((item) => (
+              <article className="cert" key={item.title}>
+                {item.kind === "cert" ? <Award /> : <CodeXml />}
+                <div>
+                  <small>{item.meta}</small>
+                  <h3>{item.title}</h3>
+                  {item.detail && <p>{item.detail}</p>}
+                </div>
+              </article>
+            ))}
+          </div>
         </Section>
         <Section name="Contact">
           <p>{p.contact}</p>
