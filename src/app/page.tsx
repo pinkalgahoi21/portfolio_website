@@ -251,7 +251,6 @@ export default function Page() {
       <footer>
         <div className="wrap">
           © {new Date().getFullYear()} {p.name}
-          <span>Built with Next.js &amp; Tailwind</span>
         </div>
       </footer>
     </>
