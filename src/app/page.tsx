@@ -138,10 +138,7 @@ export default function Page() {
               <i />
               {p.status}
             </span>
-            <h1>
-              {p.name}
-              <em>.</em>
-            </h1>
+            <h1>{p.name}</h1>
             <p className="tag">{p.tagline}</p>
             <p className="value">{p.value}</p>
             <div className="actions">
